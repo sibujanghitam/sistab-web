@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SISTAB Web</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #ffffff;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: #0d6efd;
+            color: white;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-right: 8px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #0d6efd, #084298);
+            color: white;
+            border: 0;
+            border-radius: 18px;
+        }
+
+        .menu-card {
+            border: 0;
+            border-radius: 16px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+        }
+
+        .menu-icon {
+            font-size: 32px;
+            color: #0d6efd;
+        }
+
+        .profile-card {
+            border: 0;
+            border-radius: 16px;
+        }
+
+        .avatar {
+            width: 55px;
+            height: 55px;
+            background: #e7f1ff;
+            color: #0d6efd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="dashboard.html">
+            <span class="brand-icon">
+                <i class="bi bi-piggy-bank-fill"></i>
+            </span>
+            SISTAB Web
+        </a>
+
+        <button
+            class="btn btn-outline-danger btn-sm"
+            id="logoutButton"
+            type="button"
+        >
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </button>
+
+    </div>
+</nav>
+
+
+<!-- KONTEN DASHBOARD -->
+<div class="container py-4">
+
+    <div id="loadingBox" class="text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="text-secondary mt-3">
+            Memeriksa sesi login...
+        </p>
+    </div>
+
+    <div id="dashboardContent" class="d-none">
+
+        <!-- UCAPAN SELAMAT DATANG -->
+        <div class="card welcome-card p-4 mb-4">
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+                    <p class="mb-2">Selamat datang di SISTAB Web</p>
+
+                    <h2 class="fw-bold mb-2" id="welcomeName">
+                        Guru
+                    </h2>
+
+                    <p class="mb-0">
+                        Kelola tabungan siswa dengan mudah dan praktis.
+                    </p>
+                </div>
+
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <i class="bi bi-wallet2" style="font-size: 85px;"></i>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- INFORMASI PENGGUNA -->
+        <div class="card profile-card shadow-sm p-4 mb-4">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <div>
+                    <h5 class="fw-bold mb-1" id="profileName">
+                        Nama Pengguna
+                    </h5>
+
+                    <p class="text-secondary mb-0" id="profileUsername">
+                        Username
+                    </p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <small class="text-secondary">Nama Lengkap</small>
+                    <div class="fw-semibold" id="detailName">-</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-secondary">Email</small>
+                    <div class="fw-semibold" id="detailEmail">-</div>
+                </div>
+
+                <div class="col-md-4">
+                    <small class="text-secondary">Jenis Akun</small>
+                    <div class="fw-semibold" id="detailRole">-</div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU UTAMA -->
+        <h5 class="fw-bold mb-3">Menu Utama</h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="card menu-card p-4">
+                    <i class="bi bi-people menu-icon mb-3"></i>
+                    <h5>Data Siswa</h5>
+                    <p class="text-secondary mb-0">
+                        Kelola data siswa tabungan.
+                    </p>
+                    <span class="badge bg-secondary mt-3">
+                        Segera hadir
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card menu-card p-4">
+                    <i class="bi bi-cash-stack menu-icon mb-3"></i>
+                    <h5>Transaksi</h5>
+                    <p class="text-secondary mb-0">
+                        Catat setoran dan penarikan siswa.
+                    </p>
+                    <span class="badge bg-secondary mt-3">
+                        Segera hadir
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card menu-card p-4">
+                    <i class="bi bi-file-earmark-bar-graph menu-icon mb-3"></i>
+                    <h5>Laporan</h5>
+                    <p class="text-secondary mb-0">
+                        Lihat laporan tabungan siswa.
+                    </p>
+                    <span class="badge bg-secondary mt-3">
+                        Segera hadir
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- KONFIGURASI API -->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+
+<script>
+
+    const loadingBox = document.getElementById('loadingBox');
+    const dashboardContent = document.getElementById('dashboardContent');
+    const logoutButton = document.getElementById('logoutButton');
+
+
+    // =====================================
+    // PERIKSA SESI LOGIN
+    // =====================================
+
+    async function loadDashboard() {
+
+        if (!SISTAB_API.isLoggedIn()) {
+            window.location.replace('login.html');
+            return;
+        }
+
+        try {
+
+            const result = await SISTAB_API.me();
+
+            if (!result.success || !result.user) {
+                throw new Error('Sesi login tidak valid.');
+            }
+
+            const user = result.user;
+
+            // Tampilkan informasi pengguna
+            document.getElementById('welcomeName').textContent =
+                user.full_name || 'Guru';
+
+            document.getElementById('profileName').textContent =
+                user.full_name || '-';
+
+            document.getElementById('profileUsername').textContent =
+                '@' + (user.username || '-');
+
+            document.getElementById('detailName').textContent =
+                user.full_name || '-';
+
+            document.getElementById('detailEmail').textContent =
+                user.email || '-';
+
+            document.getElementById('detailRole').textContent =
+                user.role || '-';
+
+            loadingBox.classList.add('d-none');
+            dashboardContent.classList.remove('d-none');
+
+        } catch (error) {
+
+            sessionStorage.removeItem('sistab_token');
+            sessionStorage.removeItem('sistab_user');
+
+            window.location.replace('login.html');
+        }
+    }
+
+
+    // =====================================
+    // LOGOUT
+    // =====================================
+
+    logoutButton.addEventListener('click', async function() {
+
+        const konfirmasi = confirm('Yakin ingin keluar dari SISTAB?');
+
+        if (!konfirmasi) {
+            return;
+        }
+
+        logoutButton.disabled = true;
+        logoutButton.textContent = 'Memproses...';
+
+        try {
+            await SISTAB_API.logout();
+        } catch (error) {
+            // Sesi lokal tetap dibersihkan oleh api.js
+        }
+
+        window.location.replace('login.html');
+    });
+
+
+    // Jalankan dashboard
+    loadDashboard();
+
+</script>
+
+</body>
+</html>
