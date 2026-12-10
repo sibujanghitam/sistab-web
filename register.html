@@ -51,6 +51,10 @@
             border-radius: 10px;
             font-weight: bold;
         }
+
+        .password-info {
+            font-size: 12px;
+        }
     </style>
 </head>
 
@@ -71,58 +75,134 @@
 
     <form id="registerForm">
 
+        <!-- NAMA LENGKAP -->
         <div class="mb-3">
             <label class="form-label fw-semibold">Nama Lengkap</label>
-            <input type="text" id="fullName" class="form-control"
-                   placeholder="Nama lengkap guru" required maxlength="100">
+
+            <input
+                type="text"
+                id="fullName"
+                class="form-control"
+                placeholder="Nama lengkap guru"
+                maxlength="100"
+                required
+                autocomplete="name"
+            >
         </div>
 
+        <!-- USERNAME -->
         <div class="mb-3">
             <label class="form-label fw-semibold">Username</label>
-            <input type="text" id="username" class="form-control"
-                   placeholder="Buat username" required
-                   minlength="3" maxlength="30" autocomplete="username">
-            <small class="text-secondary">Gunakan minimal 3 karakter.</small>
+
+            <input
+                type="text"
+                id="username"
+                class="form-control"
+                placeholder="Buat username"
+                minlength="3"
+                maxlength="30"
+                pattern="[A-Za-z0-9._-]+"
+                required
+                autocomplete="username"
+            >
+
+            <small class="text-secondary">
+                Minimal 3 karakter. Gunakan huruf, angka, titik, atau garis bawah.
+            </small>
         </div>
 
+        <!-- EMAIL -->
         <div class="mb-3">
             <label class="form-label fw-semibold">Email</label>
-            <input type="email" id="email" class="form-control"
-                   placeholder="nama@email.com" required maxlength="150"
-                   autocomplete="email">
+
+            <input
+                type="email"
+                id="email"
+                class="form-control"
+                placeholder="nama@email.com"
+                maxlength="150"
+                required
+                autocomplete="email"
+            >
         </div>
 
+        <!-- PASSWORD -->
         <div class="mb-3">
             <label class="form-label fw-semibold">Password</label>
-            <input type="password" id="password" class="form-control"
-                   placeholder="Minimal 12 karakter" required minlength="12"
-                   autocomplete="new-password">
+
+            <div class="input-group">
+                <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Minimal 12 karakter"
+                    minlength="12"
+                    required
+                    autocomplete="new-password"
+                >
+
+                <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    id="togglePassword"
+                >
+                    <i class="bi bi-eye" id="eyeIcon"></i>
+                </button>
+            </div>
+
+            <small class="text-secondary password-info">
+                Password minimal 12 karakter.
+            </small>
         </div>
 
+        <!-- KONFIRMASI PASSWORD -->
         <div class="mb-3">
             <label class="form-label fw-semibold">Ulangi Password</label>
-            <input type="password" id="confirmPassword" class="form-control"
-                   placeholder="Ulangi password" required minlength="12"
-                   autocomplete="new-password">
+
+            <input
+                type="password"
+                id="confirmPassword"
+                class="form-control"
+                placeholder="Ulangi password"
+                minlength="12"
+                required
+                autocomplete="new-password"
+            >
         </div>
 
+        <!-- PERSETUJUAN -->
         <div class="form-check mb-3">
-            <input class="form-check-input" type="checkbox" id="agree" required>
+            <input
+                class="form-check-input"
+                type="checkbox"
+                id="agree"
+                required
+            >
+
             <label class="form-check-label small" for="agree">
-                Saya menyetujui penggunaan SISTAB Web untuk mengelola data tabungan siswa.
+                Saya menyetujui penggunaan SISTAB Web untuk mengelola
+                data tabungan siswa.
             </label>
         </div>
 
-        <button type="submit" id="registerButton"
-                class="btn btn-primary btn-register w-100">
+        <!-- TOMBOL DAFTAR -->
+        <button
+            type="submit"
+            id="registerButton"
+            class="btn btn-primary btn-register w-100"
+        >
             <i class="bi bi-person-check"></i>
             Daftar Sekarang
         </button>
 
     </form>
 
+    <!-- LINK LOGIN -->
     <div class="text-center mt-4">
-        <p class="text-secondary mb-2">Sudah memiliki akun?</p>
+        <p class="text-secondary mb-2">
+            Sudah memiliki akun?
+        </p>
+
         <a href="login.html" class="text-decoration-none fw-semibold">
             Login di sini
         </a>
@@ -130,24 +210,88 @@
 
     <hr>
 
+    <!-- KEMBALI -->
     <div class="text-center">
-        <a href="index.html" class="text-secondary text-decoration-none small">
-            <i class="bi bi-arrow-left"></i> Kembali ke Beranda
+        <a
+            href="index.html"
+            class="text-secondary text-decoration-none small"
+        >
+            <i class="bi bi-arrow-left"></i>
+            Kembali ke Beranda
         </a>
     </div>
 
 </div>
+
+<!-- KONFIGURASI API -->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
 
 <script>
     const form = document.getElementById('registerForm');
     const alertBox = document.getElementById('alertBox');
     const button = document.getElementById('registerButton');
 
-    form.addEventListener('submit', function(event) {
+    // =====================================
+    // TAMPILKAN PESAN
+    // =====================================
+
+    function showMessage(message, type) {
+        alertBox.className = 'alert alert-' + type;
+        alertBox.textContent = message;
+    }
+
+
+    // =====================================
+    // LIHAT PASSWORD
+    // =====================================
+
+    document.getElementById('togglePassword')
+        .addEventListener('click', function() {
+
+            const password = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            if (password.type === 'password') {
+                password.type = 'text';
+                eyeIcon.className = 'bi bi-eye-slash';
+            } else {
+                password.type = 'password';
+                eyeIcon.className = 'bi bi-eye';
+            }
+        });
+
+
+    // =====================================
+    // PROSES REGISTRASI
+    // =====================================
+
+    form.addEventListener('submit', async function(event) {
+
         event.preventDefault();
 
+        const fullName = document.getElementById('fullName').value.trim();
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value;
         const confirmPassword = document.getElementById('confirmPassword').value;
+        const agree = document.getElementById('agree').checked;
+
+        // Validasi data
+        if (!fullName || !username || !email || !password) {
+            showMessage('Semua kolom wajib diisi.', 'danger');
+            return;
+        }
+
+        if (username.length < 3) {
+            showMessage('Username minimal 3 karakter.', 'danger');
+            return;
+        }
+
+        if (!/^[A-Za-z0-9._-]+$/.test(username)) {
+            showMessage('Username hanya boleh berisi huruf, angka, titik, dan garis bawah.', 'danger');
+            return;
+        }
 
         if (password.length < 12) {
             showMessage('Password minimal 12 karakter.', 'danger');
@@ -159,13 +303,64 @@
             return;
         }
 
-        showMessage('Formulir siap. Integrasi pendaftaran dengan API akan dilakukan pada tahap berikutnya.', 'info');
-    });
+        if (!agree) {
+            showMessage('Silakan centang persetujuan terlebih dahulu.', 'danger');
+            return;
+        }
 
-    function showMessage(message, type) {
-        alertBox.className = 'alert alert-' + type;
-        alertBox.textContent = message;
-    }
+        // Tombol loading
+        button.disabled = true;
+
+        button.innerHTML =
+            '<span class="spinner-border spinner-border-sm"></span> Memproses...';
+
+        alertBox.className = 'alert d-none';
+
+        try {
+
+            // Kirim data ke backend
+            const result = await SISTAB_API.register({
+                full_name: fullName,
+                username: username,
+                email: email,
+                password: password
+            });
+
+            if (!result.success) {
+                throw new Error(
+                    result.message || 'Pendaftaran gagal.'
+                );
+            }
+
+            showMessage(
+                result.message || 'Pendaftaran berhasil. Silakan login.',
+                'success'
+            );
+
+            form.reset();
+
+            button.innerHTML =
+                '<i class="bi bi-check-circle"></i> Berhasil';
+
+            // Arahkan ke login
+            setTimeout(function() {
+                window.location.href = 'login.html';
+            }, 2000);
+
+        } catch (error) {
+
+            showMessage(
+                error.message || 'Terjadi kesalahan saat mendaftar.',
+                'danger'
+            );
+
+            button.disabled = false;
+
+            button.innerHTML =
+                '<i class="bi bi-person-check"></i> Daftar Sekarang';
+        }
+
+    });
 </script>
 
 </body>
