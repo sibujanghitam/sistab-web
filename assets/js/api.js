@@ -5,10 +5,13 @@
 
 const SISTAB_API = {
 
-    // Mengirim permintaan ke Cloudflare Worker
-    async request(action, data = {}) {
+    // =====================================
+    // KONEKSI API
+    // =====================================
 
+    async request(action, data = {}) {
         try {
+
             const response = await fetch(SISTAB_CONFIG.API_URL, {
                 method: 'POST',
                 headers: {
@@ -44,7 +47,7 @@ const SISTAB_API = {
 
 
     // =====================================
-    // REGISTRASI GURU
+    // REGISTRASI
     // =====================================
 
     async register(formData) {
@@ -55,11 +58,12 @@ const SISTAB_API = {
             email: formData.email,
             password: formData.password
         });
+
     },
 
 
     // =====================================
-    // LOGIN GURU
+    // LOGIN
     // =====================================
 
     async login(identity, password) {
@@ -72,7 +76,10 @@ const SISTAB_API = {
         });
 
         if (result.token) {
-            sessionStorage.setItem('sistab_token', result.token);
+            sessionStorage.setItem(
+                'sistab_token',
+                result.token
+            );
         }
 
         if (result.user) {
@@ -83,11 +90,12 @@ const SISTAB_API = {
         }
 
         return result;
+
     },
 
 
     // =====================================
-    // CEK TOKEN LOGIN
+    // CEK USER LOGIN
     // =====================================
 
     async me() {
@@ -110,6 +118,26 @@ const SISTAB_API = {
         }
 
         return result;
+
+    },
+
+
+    // =====================================
+    // DASHBOARD STATISTIK
+    // =====================================
+
+    async dashboard() {
+
+        const token = sessionStorage.getItem('sistab_token');
+
+        if (!token) {
+            throw new Error('Sesi login tidak ditemukan.');
+        }
+
+        return await this.request('dashboard', {
+            token: token
+        });
+
     },
 
 
@@ -122,35 +150,39 @@ const SISTAB_API = {
         const token = sessionStorage.getItem('sistab_token');
 
         try {
+
             if (token) {
                 await this.request('logout', {
                     token: token
                 });
             }
+
         } finally {
+
             sessionStorage.removeItem('sistab_token');
             sessionStorage.removeItem('sistab_user');
+
         }
+
     },
 
 
     // =====================================
-    // AMBIL DATA USER DARI BROWSER
+    // AMBIL DATA USER
     // =====================================
 
     getUser() {
 
         const user = sessionStorage.getItem('sistab_user');
 
-        if (!user) {
-            return null;
-        }
+        if (!user) return null;
 
         try {
             return JSON.parse(user);
         } catch {
             return null;
         }
+
     },
 
 
@@ -159,7 +191,9 @@ const SISTAB_API = {
     // =====================================
 
     isLoggedIn() {
+
         return !!sessionStorage.getItem('sistab_token');
+
     }
 
 };
