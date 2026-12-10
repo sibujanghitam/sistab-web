@@ -4,321 +4,831 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard - SISTAB Web</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #172554;
+            --background: #f5f7fb;
+        }
+
         body {
-            background: #f4f7fb;
+            background: var(--background);
             font-family: Arial, sans-serif;
+            color: #1e293b;
         }
 
-        .navbar {
-            background: #ffffff;
-        }
-
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            background: #0d6efd;
+        .sidebar {
+            background: #172554;
             color: white;
-            border-radius: 10px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 21px;
-            margin-right: 8px;
+            min-height: 100vh;
+            padding: 25px 18px;
         }
 
-        .welcome-card {
-            background: linear-gradient(135deg, #0d6efd, #084298);
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 14px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 9px;
+            margin-bottom: 7px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
             color: white;
-            border: 0;
-            border-radius: 18px;
         }
 
-        .menu-card {
-            border: 0;
-            border-radius: 16px;
+        .main-content {
+            padding: 30px;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            padding: 22px;
             height: 100%;
-            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
         }
 
-        .menu-icon {
-            font-size: 32px;
-            color: #0d6efd;
-        }
-
-        .profile-card {
-            border: 0;
-            border-radius: 16px;
-        }
-
-        .avatar {
-            width: 55px;
-            height: 55px;
-            background: #e7f1ff;
-            color: #0d6efd;
-            border-radius: 50%;
+        .stat-icon {
+            width: 48px;
+            height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .stat-value {
             font-size: 25px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+            height: 100%;
+        }
+
+        .content-title {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .table th {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .table td {
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .mobile-header {
+            display: none;
+        }
+
+        @media(max-width: 767px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .mobile-header {
+                display: flex;
+                background: #172554;
+                color: white;
+                padding: 15px 18px;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .stat-value {
+                font-size: 21px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar shadow-sm">
-    <div class="container">
+<!-- MOBILE HEADER -->
+<div class="mobile-header">
+    <div class="fw-bold fs-5">SISTAB <span class="text-info">WEB</span></div>
+    <button class="btn btn-outline-light btn-sm" onclick="logout()">
+        <i class="bi bi-box-arrow-right"></i>
+    </button>
+</div>
 
-        <a class="navbar-brand fw-bold d-flex align-items-center" href="dashboard.html">
-            <span class="brand-icon">
-                <i class="bi bi-piggy-bank-fill"></i>
-            </span>
-            SISTAB Web
-        </a>
+<div class="container-fluid">
+    <div class="row">
 
-        <button
-            class="btn btn-outline-danger btn-sm"
-            id="logoutButton"
-            type="button"
-        >
-            <i class="bi bi-box-arrow-right"></i>
-            Logout
-        </button>
+        <!-- SIDEBAR -->
+        <aside class="col-md-2 sidebar">
 
-    </div>
-</nav>
-
-
-<!-- KONTEN DASHBOARD -->
-<div class="container py-4">
-
-    <div id="loadingBox" class="text-center py-5">
-        <div class="spinner-border text-primary"></div>
-        <p class="text-secondary mt-3">
-            Memeriksa sesi login...
-        </p>
-    </div>
-
-    <div id="dashboardContent" class="d-none">
-
-        <!-- UCAPAN SELAMAT DATANG -->
-        <div class="card welcome-card p-4 mb-4">
-            <div class="row align-items-center">
-
-                <div class="col-md-8">
-                    <p class="mb-2">Selamat datang di SISTAB Web</p>
-
-                    <h2 class="fw-bold mb-2" id="welcomeName">
-                        Guru
-                    </h2>
-
-                    <p class="mb-0">
-                        Kelola tabungan siswa dengan mudah dan praktis.
-                    </p>
-                </div>
-
-                <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                    <i class="bi bi-wallet2" style="font-size: 85px;"></i>
-                </div>
-
+            <div class="brand">
+                <i class="bi bi-wallet2"></i>
+                SISTAB <span>WEB</span>
             </div>
-        </div>
+
+            <small class="text-secondary">MENU UTAMA</small>
+
+            <a href="dashboard.html" class="active mt-3">
+                <i class="bi bi-grid me-2"></i>
+                Dashboard
+            </a>
+
+            <a href="#" onclick="comingSoon(event)">
+                <i class="bi bi-people me-2"></i>
+                Data Siswa
+            </a>
+
+            <a href="#" onclick="comingSoon(event)">
+                <i class="bi bi-cash-stack me-2"></i>
+                Setoran
+            </a>
+
+            <a href="#" onclick="comingSoon(event)">
+                <i class="bi bi-wallet me-2"></i>
+                Penarikan
+            </a>
+
+            <a href="#" onclick="comingSoon(event)">
+                <i class="bi bi-clock-history me-2"></i>
+                Riwayat Transaksi
+            </a>
+
+            <a href="#" onclick="comingSoon(event)">
+                <i class="bi bi-file-earmark-bar-graph me-2"></i>
+                Laporan
+            </a>
+
+            <hr class="border-secondary my-4">
+
+            <a href="#" onclick="logout()">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Keluar
+            </a>
+
+        </aside>
 
 
-        <!-- INFORMASI PENGGUNA -->
-        <div class="card profile-card shadow-sm p-4 mb-4">
+        <!-- MAIN CONTENT -->
+        <main class="col-md-10 main-content">
 
-            <div class="d-flex align-items-center gap-3">
-
-                <div class="avatar">
-                    <i class="bi bi-person-fill"></i>
-                </div>
+            <!-- HEADER -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 
                 <div>
-                    <h5 class="fw-bold mb-1" id="profileName">
-                        Nama Pengguna
-                    </h5>
-
-                    <p class="text-secondary mb-0" id="profileUsername">
-                        Username
-                    </p>
-                </div>
-
-            </div>
-
-            <hr>
-
-            <div class="row g-3">
-
-                <div class="col-md-4">
-                    <small class="text-secondary">Nama Lengkap</small>
-                    <div class="fw-semibold" id="detailName">-</div>
-                </div>
-
-                <div class="col-md-4">
-                    <small class="text-secondary">Email</small>
-                    <div class="fw-semibold" id="detailEmail">-</div>
-                </div>
-
-                <div class="col-md-4">
-                    <small class="text-secondary">Jenis Akun</small>
-                    <div class="fw-semibold" id="detailRole">-</div>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- MENU UTAMA -->
-        <h5 class="fw-bold mb-3">Menu Utama</h5>
-
-        <div class="row g-3">
-
-            <div class="col-md-4">
-                <div class="card menu-card p-4">
-                    <i class="bi bi-people menu-icon mb-3"></i>
-                    <h5>Data Siswa</h5>
+                    <h3 class="fw-bold mb-1">Dashboard</h3>
                     <p class="text-secondary mb-0">
-                        Kelola data siswa tabungan.
+                        Ringkasan tabungan siswa
                     </p>
-                    <span class="badge bg-secondary mt-3">
-                        Segera hadir
-                    </span>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 mt-3 mt-md-0">
+
+                    <button class="btn btn-white bg-white border"
+                            onclick="loadDashboard()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Refresh
+                    </button>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="user-avatar" id="userAvatar">G</div>
+                        <div>
+                            <div class="fw-bold small" id="userName">
+                                Memuat...
+                            </div>
+                            <small class="text-secondary" id="userRole">
+                                Guru
+                            </small>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
-            <div class="col-md-4">
-                <div class="card menu-card p-4">
-                    <i class="bi bi-cash-stack menu-icon mb-3"></i>
-                    <h5>Transaksi</h5>
-                    <p class="text-secondary mb-0">
-                        Catat setoran dan penarikan siswa.
-                    </p>
-                    <span class="badge bg-secondary mt-3">
-                        Segera hadir
-                    </span>
+
+            <!-- ALERT -->
+            <div id="alertBox"></div>
+
+
+            <!-- STATISTICS -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-6 col-xl-3">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-primary-subtle text-primary">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="stat-label">Total Siswa</div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <small class="text-secondary">
+                            <span id="activeStudents">0</span> siswa aktif
+                        </small>
+                    </div>
                 </div>
+
+                <div class="col-6 col-xl-3">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-success-subtle text-success">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                        <div class="stat-label">Total Saldo</div>
+                        <div class="stat-value fs-5" id="totalBalance">
+                            Rp0
+                        </div>
+                        <small class="text-secondary">Saldo seluruh siswa</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-info-subtle text-info">
+                            <i class="bi bi-arrow-down-circle"></i>
+                        </div>
+                        <div class="stat-label">Total Setoran</div>
+                        <div class="stat-value fs-5" id="totalDeposit">
+                            Rp0
+                        </div>
+                        <small class="text-secondary">Akumulasi setoran</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-danger-subtle text-danger">
+                            <i class="bi bi-arrow-up-circle"></i>
+                        </div>
+                        <div class="stat-label">Total Penarikan</div>
+                        <div class="stat-value fs-5" id="totalWithdrawal">
+                            Rp0
+                        </div>
+                        <small class="text-secondary">Akumulasi penarikan</small>
+                    </div>
+                </div>
+
             </div>
 
-            <div class="col-md-4">
-                <div class="card menu-card p-4">
-                    <i class="bi bi-file-earmark-bar-graph menu-icon mb-3"></i>
-                    <h5>Laporan</h5>
-                    <p class="text-secondary mb-0">
-                        Lihat laporan tabungan siswa.
-                    </p>
-                    <span class="badge bg-secondary mt-3">
-                        Segera hadir
-                    </span>
+
+            <!-- CHART AND SUMMARY -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-lg-8">
+                    <div class="content-card">
+
+                        <div class="content-title">
+                            <i class="bi bi-bar-chart-line me-2 text-primary"></i>
+                            Grafik Setoran dan Penarikan
+                        </div>
+
+                        <div style="height:300px;">
+                            <canvas id="transactionChart"></canvas>
+                        </div>
+
+                    </div>
                 </div>
+
+                <div class="col-lg-4">
+                    <div class="content-card">
+
+                        <div class="content-title">
+                            <i class="bi bi-clipboard-data me-2 text-primary"></i>
+                            Ringkasan Transaksi
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="text-secondary small mb-1">
+                                Total Transaksi
+                            </div>
+                            <h3 class="fw-bold" id="totalTransactions">0</h3>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary small">Setoran</span>
+                            <strong class="text-success">Masuk</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-secondary small">Penarikan</span>
+                            <strong class="text-danger">Keluar</strong>
+                        </div>
+
+                        <hr>
+
+                        <div class="text-secondary small">
+                            Saldo dihitung dari total setoran dikurangi total penarikan.
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
 
-        </div>
+
+            <!-- RECENT TRANSACTIONS -->
+            <div class="content-card">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div class="content-title mb-0">
+                        <i class="bi bi-clock-history me-2 text-primary"></i>
+                        Transaksi Terbaru
+                    </div>
+
+                    <span class="badge bg-primary-subtle text-primary">
+                        5 Transaksi
+                    </span>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>TANGGAL</th>
+                                <th>SISWA</th>
+                                <th>KODE</th>
+                                <th>JENIS</th>
+                                <th>JUMLAH</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionTable">
+
+                            <tr>
+                                <td colspan="5" class="text-center text-secondary py-4">
+                                    Memuat transaksi...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="text-center text-secondary small mt-4">
+                SISTAB Web &copy; 2026 - Sistem Informasi Tabungan
+            </div>
+
+        </main>
 
     </div>
-
 </div>
 
 
-<!-- KONFIGURASI API -->
+<!-- LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- SISTAB API -->
 <script src="assets/js/config.js"></script>
 <script src="assets/js/api.js"></script>
 
+
 <script>
 
-    const loadingBox = document.getElementById('loadingBox');
-    const dashboardContent = document.getElementById('dashboardContent');
-    const logoutButton = document.getElementById('logoutButton');
+// ==========================================
+// FORMAT RUPIAH
+// ==========================================
+
+function rupiah(value) {
+
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+
+}
 
 
-    // =====================================
-    // PERIKSA SESI LOGIN
-    // =====================================
+// ==========================================
+// FORMAT TANGGAL
+// ==========================================
 
-    async function loadDashboard() {
+function formatDate(value) {
 
-        if (!SISTAB_API.isLoggedIn()) {
-            window.location.replace('login.html');
-            return;
-        }
+    if (!value) return '-';
 
-        try {
+    const date = new Date(value);
 
-            const result = await SISTAB_API.me();
+    if (isNaN(date.getTime())) return '-';
 
-            if (!result.success || !result.user) {
-                throw new Error('Sesi login tidak valid.');
-            }
-
-            const user = result.user;
-
-            // Tampilkan informasi pengguna
-            document.getElementById('welcomeName').textContent =
-                user.full_name || 'Guru';
-
-            document.getElementById('profileName').textContent =
-                user.full_name || '-';
-
-            document.getElementById('profileUsername').textContent =
-                '@' + (user.username || '-');
-
-            document.getElementById('detailName').textContent =
-                user.full_name || '-';
-
-            document.getElementById('detailEmail').textContent =
-                user.email || '-';
-
-            document.getElementById('detailRole').textContent =
-                user.role || '-';
-
-            loadingBox.classList.add('d-none');
-            dashboardContent.classList.remove('d-none');
-
-        } catch (error) {
-
-            sessionStorage.removeItem('sistab_token');
-            sessionStorage.removeItem('sistab_user');
-
-            window.location.replace('login.html');
-        }
-    }
-
-
-    // =====================================
-    // LOGOUT
-    // =====================================
-
-    logoutButton.addEventListener('click', async function() {
-
-        const konfirmasi = confirm('Yakin ingin keluar dari SISTAB?');
-
-        if (!konfirmasi) {
-            return;
-        }
-
-        logoutButton.disabled = true;
-        logoutButton.textContent = 'Memproses...';
-
-        try {
-            await SISTAB_API.logout();
-        } catch (error) {
-            // Sesi lokal tetap dibersihkan oleh api.js
-        }
-
-        window.location.replace('login.html');
+    return date.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
     });
 
+}
 
-    // Jalankan dashboard
-    loadDashboard();
+
+// ==========================================
+// ESCAPE HTML
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value ?? '').replace(/[&<>"']/g, function(char) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        }[char];
+    });
+
+}
+
+
+// ==========================================
+// INFORMASI USER
+// ==========================================
+
+async function loadUser() {
+
+    try {
+
+        const result = await SISTAB_API.me();
+
+        if (!result.success || !result.user) {
+            throw new Error('Sesi login tidak valid.');
+        }
+
+        const user = result.user;
+
+        document.getElementById('userName').textContent =
+            user.full_name || user.username || 'Pengguna';
+
+        document.getElementById('userRole').textContent =
+            user.role || 'Guru';
+
+        document.getElementById('userAvatar').textContent =
+            (user.full_name || 'G').charAt(0).toUpperCase();
+
+    } catch (error) {
+
+        sessionStorage.removeItem('sistab_token');
+        sessionStorage.removeItem('sistab_user');
+
+        window.location.href = 'login.html';
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD DASHBOARD
+// ==========================================
+
+let transactionChart = null;
+
+async function loadDashboard() {
+
+    const alertBox = document.getElementById('alertBox');
+
+    try {
+
+        alertBox.innerHTML = '';
+
+        const result = await SISTAB_API.dashboard();
+
+        if (!result.success) {
+            throw new Error(result.message || 'Gagal memuat dashboard.');
+        }
+
+        const stats = result.statistics || {};
+
+        // Statistik siswa
+        document.getElementById('totalStudents').textContent =
+            Number(stats.total_students || 0).toLocaleString('id-ID');
+
+        document.getElementById('activeStudents').textContent =
+            Number(stats.active_students || 0).toLocaleString('id-ID');
+
+        // Statistik uang
+        document.getElementById('totalBalance').textContent =
+            rupiah(stats.total_balance);
+
+        document.getElementById('totalDeposit').textContent =
+            rupiah(stats.total_deposit);
+
+        document.getElementById('totalWithdrawal').textContent =
+            rupiah(stats.total_withdrawal);
+
+        // Jumlah transaksi
+        document.getElementById('totalTransactions').textContent =
+            Number(stats.total_transactions || 0).toLocaleString('id-ID');
+
+        // Grafik
+        renderChart(result.monthly || []);
+
+        // Transaksi terbaru
+        renderTransactions(result.recent_transactions || []);
+
+    } catch (error) {
+
+        alertBox.innerHTML = `
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+
+        console.error('Dashboard error:', error);
+
+    }
+
+}
+
+
+// ==========================================
+// GRAFIK TRANSAKSI
+// ==========================================
+
+function renderChart(monthly) {
+
+    const canvas = document.getElementById('transactionChart');
+
+    const labels = monthly.map(function(item) {
+
+        const parts = String(item.month || '').split('-');
+
+        if (parts.length !== 2) return item.month || '';
+
+        const date = new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1,
+            1
+        );
+
+        return date.toLocaleDateString('id-ID', {
+            month: 'short',
+            year: '2-digit'
+        });
+
+    });
+
+    const deposits = monthly.map(item => Number(item.deposit) || 0);
+    const withdrawals = monthly.map(item => Number(item.withdrawal) || 0);
+
+    if (transactionChart) {
+        transactionChart.destroy();
+    }
+
+    transactionChart = new Chart(canvas, {
+
+        type: 'bar',
+
+        data: {
+            labels: labels,
+
+            datasets: [
+
+                {
+                    label: 'Setoran',
+                    data: deposits,
+                    backgroundColor: '#2563eb',
+                    borderRadius: 6
+                },
+
+                {
+                    label: 'Penarikan',
+                    data: withdrawals,
+                    backgroundColor: '#f87171',
+                    borderRadius: 6
+                }
+
+            ]
+        },
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                mode: 'index',
+                intersect: false
+            },
+
+            plugins: {
+
+                legend: {
+                    position: 'bottom'
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.dataset.label + ': ' +
+                                rupiah(context.raw);
+                        }
+                    }
+                }
+
+            },
+
+            scales: {
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return 'Rp' + Number(value).toLocaleString('id-ID');
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// TRANSAKSI TERBARU
+// ==========================================
+
+function renderTransactions(transactions) {
+
+    const table = document.getElementById('transactionTable');
+
+    if (!transactions.length) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center text-secondary py-4">
+                    <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                    Belum ada transaksi tabungan.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    table.innerHTML = transactions.map(function(item) {
+
+        const type = String(item.transaction_type || '').toLowerCase();
+
+        const isDeposit = [
+            'deposit', 'setoran', 'simpan', 'masuk'
+        ].includes(type);
+
+        const badge = isDeposit
+            ? '<span class="badge bg-success-subtle text-success">Setoran</span>'
+            : '<span class="badge bg-danger-subtle text-danger">Penarikan</span>';
+
+        return `
+            <tr>
+
+                <td>${escapeHTML(formatDate(item.created_at))}</td>
+
+                <td class="fw-semibold">
+                    ${escapeHTML(item.student_name || 'Siswa')}
+                </td>
+
+                <td>${escapeHTML(item.transaction_code || '-')}</td>
+
+                <td>${badge}</td>
+
+                <td class="fw-bold ${isDeposit ? 'text-success' : 'text-danger'}">
+                    ${isDeposit ? '+' : '-'}${escapeHTML(rupiah(item.amount))}
+                </td>
+
+            </tr>
+        `;
+
+    }).join('');
+
+}
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+async function logout() {
+
+    if (!confirm('Apakah kamu yakin ingin keluar?')) {
+        return;
+    }
+
+    try {
+
+        await SISTAB_API.logout();
+
+    } catch (error) {
+
+        console.error(error);
+
+    }
+
+    sessionStorage.removeItem('sistab_token');
+    sessionStorage.removeItem('sistab_user');
+
+    window.location.href = 'login.html';
+
+}
+
+
+// ==========================================
+// MENU BELUM TERSEDIA
+// ==========================================
+
+function comingSoon(event) {
+
+    event.preventDefault();
+
+    alert('Menu ini sedang dalam proses pengembangan.');
+
+}
+
+
+// ==========================================
+// MULAI APLIKASI
+// ==========================================
+
+async function initDashboard() {
+
+    if (!SISTAB_API.isLoggedIn()) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    await loadUser();
+
+    if (!SISTAB_API.isLoggedIn()) return;
+
+    await loadDashboard();
+
+}
+
+document.addEventListener('DOMContentLoaded', initDashboard);
 
 </script>
 
