@@ -72,28 +72,21 @@
     <form id="loginForm">
 
         <div class="mb-3">
-            <label class="form-label fw-semibold">Username atau Email</label>
-            <div class="input-group">
-                <span class="input-group-text">
-                    <i class="bi bi-person"></i>
-                </span>
-                <input
-                    type="text"
-                    id="identity"
-                    class="form-control"
-                    placeholder="Masukkan username atau email"
-                    required
-                    autocomplete="username"
-                >
-            </div>
+            <label class="form-label fw-semibold">Username</label>
+            <input
+                type="text"
+                id="username"
+                class="form-control"
+                placeholder="Masukkan username"
+                required
+                autocomplete="username"
+            >
         </div>
 
         <div class="mb-3">
             <label class="form-label fw-semibold">Password</label>
+
             <div class="input-group">
-                <span class="input-group-text">
-                    <i class="bi bi-lock"></i>
-                </span>
                 <input
                     type="password"
                     id="password"
@@ -102,6 +95,7 @@
                     required
                     autocomplete="current-password"
                 >
+
                 <button
                     class="btn btn-outline-secondary"
                     type="button"
@@ -112,7 +106,8 @@
             </div>
         </div>
 
-        <button type="submit" id="loginButton" class="btn btn-primary btn-login w-100 mt-3">
+        <button type="submit" id="loginButton"
+                class="btn btn-primary btn-login w-100 mt-3">
             <i class="bi bi-box-arrow-in-right"></i>
             Masuk
         </button>
@@ -120,9 +115,7 @@
     </form>
 
     <div class="text-center mt-4">
-        <p class="text-secondary mb-2">
-            Belum memiliki akun?
-        </p>
+        <p class="text-secondary mb-2">Belum memiliki akun?</p>
         <a href="register.html" class="text-decoration-none fw-semibold">
             Daftar Akun Guru
         </a>
@@ -139,7 +132,19 @@
 
 </div>
 
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+
 <script>
+    const form = document.getElementById('loginForm');
+    const alertBox = document.getElementById('alertBox');
+    const button = document.getElementById('loginButton');
+
+    function showMessage(message, type) {
+        alertBox.className = 'alert alert-' + type;
+        alertBox.textContent = message;
+    }
+
     document.getElementById('togglePassword').addEventListener('click', function () {
         const password = document.getElementById('password');
         const eyeIcon = document.getElementById('eyeIcon');
@@ -153,22 +158,41 @@
         }
     });
 
-    document.getElementById('loginForm').addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function(event) {
         event.preventDefault();
 
-        const alertBox = document.getElementById('alertBox');
-        const button = document.getElementById('loginButton');
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
 
-        alertBox.className = 'alert alert-info';
-        alertBox.textContent = 'Fitur login sedang disiapkan. Silakan tunggu tahap integrasi API.';
+        if (!username || !password) {
+            showMessage('Username dan password wajib diisi.', 'danger');
+            return;
+        }
 
         button.disabled = true;
-        button.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Tunggu...';
+        button.innerHTML =
+            '<span class="spinner-border spinner-border-sm"></span> Memproses...';
 
-        setTimeout(function () {
+        alertBox.className = 'alert d-none';
+
+        try {
+            const result = await SISTAB_API.login(username, password);
+
+            if (!result.success || !result.token || !result.user) {
+                throw new Error('Respons login dari server tidak lengkap.');
+            }
+
+            showMessage('Login berhasil. Mengalihkan ke dashboard...', 'success');
+
+            window.location.href = 'dashboard.html';
+
+        } catch (error) {
+            showMessage(error.message || 'Login gagal.', 'danger');
+
             button.disabled = false;
-            button.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Masuk';
-        }, 1500);
+            button.innerHTML =
+                '<i class="bi bi-box-arrow-in-right"></i> Masuk';
+        }
     });
 </script>
 
