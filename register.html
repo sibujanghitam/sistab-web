@@ -67,6 +67,7 @@
             border: 0;
             background: transparent;
             color: #6c757d;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -83,13 +84,16 @@
                 </div>
 
                 <h3 class="fw-bold mb-1">SISTAB Web</h3>
-                <p class="text-muted mb-0">Buat akun baru untuk mulai menggunakan aplikasi</p>
+                <p class="text-muted mb-0">
+                    Buat akun baru untuk mulai menggunakan aplikasi
+                </p>
             </div>
 
             <div id="messageBox" class="alert d-none" role="alert"></div>
 
             <form id="registerForm">
 
+                <!-- NAMA LENGKAP -->
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Nama Lengkap</label>
                     <input
@@ -103,6 +107,7 @@
                     >
                 </div>
 
+                <!-- USERNAME -->
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Username</label>
                     <input
@@ -121,6 +126,7 @@
                     </small>
                 </div>
 
+                <!-- EMAIL -->
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Email</label>
                     <input
@@ -132,4 +138,253 @@
                         autocomplete="email"
                         required
                     >
-                </
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            placeholder="Minimal 12 karakter"
+                            minlength="12"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Tampilkan password"
+                        >
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
+                    <small class="text-muted">
+                        Password minimal 12 karakter.
+                    </small>
+                </div>
+
+                <!-- KONFIRMASI PASSWORD -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Konfirmasi Password
+                    </label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="confirm_password"
+                            placeholder="Ulangi password"
+                            minlength="12"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="toggleConfirmPassword"
+                            aria-label="Tampilkan konfirmasi password"
+                        >
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PERSETUJUAN -->
+                <div class="form-check mb-4">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="agreement"
+                        required
+                    >
+
+                    <label class="form-check-label small" for="agreement">
+                        Saya menyetujui penggunaan SISTAB Web dan bertanggung
+                        jawab atas keamanan akun saya.
+                    </label>
+                </div>
+
+                <!-- TOMBOL DAFTAR -->
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-register w-100"
+                    id="registerButton"
+                >
+                    <i class="bi bi-person-plus me-1"></i>
+                    Daftar Sekarang
+                </button>
+
+            </form>
+
+            <!-- LINK LOGIN -->
+            <div class="text-center mt-4">
+                <span class="text-muted">Sudah punya akun?</span>
+                <a href="login.html" class="fw-semibold text-decoration-none">
+                    Login di sini
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <p class="text-center text-muted small mt-3">
+        &copy; 2026 SISTAB Web
+    </p>
+</div>
+
+<!-- FILE KONFIGURASI DAN API -->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+
+<script>
+    const registerForm = document.getElementById('registerForm');
+    const messageBox = document.getElementById('messageBox');
+    const registerButton = document.getElementById('registerButton');
+
+    // MENAMPILKAN PESAN
+    function showMessage(message, type = 'danger') {
+        messageBox.className = 'alert alert-' + type;
+        messageBox.textContent = message;
+        messageBox.classList.remove('d-none');
+    }
+
+    function hideMessage() {
+        messageBox.classList.add('d-none');
+    }
+
+    // TOMBOL LIHAT PASSWORD
+    function togglePassword(inputId, buttonId) {
+        const input = document.getElementById(inputId);
+        const button = document.getElementById(buttonId);
+        const icon = button.querySelector('i');
+
+        button.addEventListener('click', function () {
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        });
+    }
+
+    togglePassword('password', 'togglePassword');
+    togglePassword('confirm_password', 'toggleConfirmPassword');
+
+    // PROSES REGISTRASI
+    registerForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        hideMessage();
+
+        const full_name = document.getElementById('full_name').value.trim();
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const confirm_password = document.getElementById('confirm_password').value;
+        const agreement = document.getElementById('agreement').checked;
+
+        // VALIDASI NAMA
+        if (!full_name) {
+            showMessage('Nama lengkap wajib diisi.');
+            return;
+        }
+
+        // VALIDASI USERNAME
+        if (username.length < 4 || username.length > 30) {
+            showMessage('Username harus terdiri dari 4 sampai 30 karakter.');
+            return;
+        }
+
+        if (!/^[A-Za-z0-9._-]+$/.test(username)) {
+            showMessage('Username hanya boleh menggunakan huruf, angka, titik, garis bawah, atau strip.');
+            return;
+        }
+
+        // VALIDASI EMAIL
+        if (!email) {
+            showMessage('Email wajib diisi.');
+            return;
+        }
+
+        // VALIDASI PASSWORD
+        if (password.length < 12) {
+            showMessage('Password minimal 12 karakter.');
+            return;
+        }
+
+        // VALIDASI KONFIRMASI
+        if (password !== confirm_password) {
+            showMessage('Konfirmasi password tidak sama.');
+            return;
+        }
+
+        // VALIDASI PERSETUJUAN
+        if (!agreement) {
+            showMessage('Silakan setujui ketentuan penggunaan terlebih dahulu.');
+            return;
+        }
+
+        // LOADING
+        registerButton.disabled = true;
+        registerButton.innerHTML =
+            '<span class="spinner-border spinner-border-sm me-2"></span>Memproses...';
+
+        try {
+
+            // KIRIM DATA KE BACKEND
+            const result = await SISTAB_API.register({
+                full_name: full_name,
+                username: username,
+                email: email,
+                password: password
+            });
+
+            if (!result || result.success !== true) {
+                throw new Error(
+                    result?.message || 'Registrasi gagal.'
+                );
+            }
+
+            // BERHASIL
+            showMessage(
+                result.message || 'Registrasi berhasil. Silakan login.',
+                'success'
+            );
+
+            registerForm.reset();
+
+            // PINDAH KE HALAMAN LOGIN
+            setTimeout(function () {
+                window.location.href = 'login.html';
+            }, 2000);
+
+        } catch (error) {
+
+            showMessage(
+                error.message || 'Terjadi kesalahan saat registrasi.',
+                'danger'
+            );
+
+        } finally {
+
+            registerButton.disabled = false;
+            registerButton.innerHTML =
+                '<i class="bi bi-person-plus me-1"></i> Daftar Sekarang';
+
+        }
+    });
+</script>
+
+</body>
+</html>
+```
